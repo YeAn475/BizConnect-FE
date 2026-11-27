@@ -20,7 +20,6 @@ export interface ProductDetail {
 
 export interface ProductCreateInput {
   name: string
-  companyName: string
   unit: string
   category: string
   manufacturer: string
@@ -29,3 +28,6 @@ export interface ProductCreateInput {
   price: number
   imageUrl?: string
 }
+
+// 상품 수정 (회사는 바꿀 수 없음)
+export type ProductUpdateInput = Omit<ProductCreateInput, 'imageUrl'>

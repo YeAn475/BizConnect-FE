@@ -10,6 +10,7 @@ import { Pagination } from '@/components/common/Pagination'
 import { Spinner } from '@/components/common/Spinner'
 import { EmptyState } from '@/components/common/EmptyState'
 import { formatDate } from '@/lib/date'
+import { UserStatusBadge } from '@/components/common/UserStatusBadge'
 import { getErrorMessage } from '@/lib/errorMessage'
 
 export function FriendListPage() {
@@ -66,7 +67,10 @@ export function FriendListPage() {
                 <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-slate-900 text-lg font-semibold text-white">
                   {f.imageUrl ? <img src={f.imageUrl} alt="" className="h-full w-full object-cover" /> : f.name.slice(0, 1)}
                 </div>
-                <p className="text-sm font-medium text-slate-800">{f.name}</p>
+                <p className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                  {f.name}
+                  <UserStatusBadge status={f.userStatus} />
+                </p>
                 <p className="text-xs text-slate-400">{f.companyName}</p>
                 <p className="text-xs text-slate-300">{formatDate(f.friendSince)}부터</p>
               </Link>

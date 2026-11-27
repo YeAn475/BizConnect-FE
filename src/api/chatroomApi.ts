@@ -10,6 +10,18 @@ export const chatroomApi = {
         { name, inviteeUserNos },
       )
       .then((r) => r.data),
+  // 친구와의 1:1 대화방: 이미 있으면 기존 방, 없으면 새로 생성
+  openDirect: (targetUserNo: number) =>
+    client
+      .post<{ chatroomNo: number; name: string; createdByName: string; createdAt: string; message: string }>(
+        `/chatroom/direct/${targetUserNo}`,
+      )
+      .then((r) => r.data),
+  // 기존 방에 초대 (참여자만 가능)
+  invite: (chatroomNo: number, userNos: number[]) =>
+    client
+      .post<{ invited: number; message: string }>(`/chatroom/${chatroomNo}/invite`, { userNos })
+      .then((r) => r.data),
   rename: (chatroomNo: number, name: string) =>
     client
       .put<{ chatroomNo: number; name: string; message: string }>(`/chatroom/${chatroomNo}`, { name })

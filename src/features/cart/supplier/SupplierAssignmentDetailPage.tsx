@@ -100,12 +100,12 @@ export function SupplierAssignmentDetailPage() {
               <li key={p.productNo} className="flex items-center justify-between py-2 text-sm">
                 <span className="text-slate-800">{p.name}</span>
                 <Button
-                  variant={p.isUsed ? 'secondary' : 'primary'}
+                  variant={p.used ? 'secondary' : 'primary'}
                   size="sm"
                   loading={togglingNo === p.productNo}
                   onClick={() => handleToggleUsage(p.productNo)}
                 >
-                  {p.isUsed ? '사용중지' : '사용재개'}
+                  {p.used ? '사용중지' : '사용재개'}
                 </Button>
               </li>
             ))}

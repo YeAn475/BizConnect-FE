@@ -1,21 +1,37 @@
-export type InquiryStatus = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED'
+// DB enum('PENDING','ANSWERED','CLOSED')과 동일
+export type InquiryStatus = 'PENDING' | 'ANSWERED' | 'CLOSED'
+
+export const INQUIRY_STATUS_LABEL: Record<InquiryStatus, string> = {
+  PENDING: '답변 대기',
+  ANSWERED: '답변 완료',
+  CLOSED: '종료',
+}
+
+export interface InquiryCategory {
+  categoryNo: number
+  name: string
+}
 
 export interface Inquiry {
   inquiryNo: number
   companyName: string
+  userNo: number
   author: string
+  categoryNo: number
   categoryName: string
   title: string
   content: string
   status: InquiryStatus
+  answer: string | null
+  answeredBy: string | null
+  answeredAt: string | null
   createdAt: string
   updatedAt: string
+  isMine: boolean
 }
 
 export interface InquiryInput {
-  categoryName: string
+  categoryNo: number
   title: string
   content: string
 }
-
-export const INQUIRY_CATEGORIES = ['상품 문의', '주문/배송 문의', '계약/제휴 문의', '기타'] as const

@@ -36,6 +36,7 @@ export interface CompanyUpdateResponse {
 }
 
 export interface AccountRegisterResponse {
-  Companyname: string
+  // 백엔드 필드명은 `Companyname`이지만 getter(getCompanyname) 기준으로 "companyname"으로 직렬화됨
+  companyname: string
   number: string
 }

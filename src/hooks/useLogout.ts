@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { authApi } from '@/api/authApi'
 import { useAuthStore } from '@/stores/useAuthStore'
-import { useModeStore } from '@/stores/useModeStore'
+import { useUnreadStore } from '@/stores/useUnreadStore'
 
 export function useLogout() {
   const navigate = useNavigate()
@@ -13,7 +13,7 @@ export function useLogout() {
       // Even if the server call fails, still clear local state so the user can log out.
     }
     useAuthStore.getState().logout()
-    useModeStore.getState().reset()
+    useUnreadStore.getState().reset()
     navigate('/login', { replace: true })
   }
 }

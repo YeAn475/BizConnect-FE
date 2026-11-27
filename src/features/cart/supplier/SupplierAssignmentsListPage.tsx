@@ -5,6 +5,7 @@ import { cartSupplierApi } from '@/api/cartSupplierApi'
 import type { BuyerCompanyListItem } from '@/types/cart'
 import { usePagination } from '@/hooks/usePagination'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Button } from '@/components/common/Button'
 import { Table, type Column } from '@/components/common/Table'
 import { Pagination } from '@/components/common/Pagination'
 import { Spinner } from '@/components/common/Spinner'
@@ -44,12 +45,23 @@ export function SupplierAssignmentsListPage() {
 
   return (
     <div>
-      <PageHeader title="거래처 배정" description="구매 거래처별로 공급 상품을 배정하고 사용 여부를 관리합니다." />
+      <PageHeader title="거래처별 상품" description="구매사를 고르고, 그 구매사가 주문할 수 있는 상품을 정합니다." />
       {loading ? (
         <Spinner />
       ) : (
         <>
-          <Table columns={columns} rows={companies} rowKey={(r) => r.buyerCompanyNo} emptyMessage="연결된 거래처가 없습니다." />
+          <Table
+            columns={columns}
+            rows={companies}
+            rowKey={(r) => r.buyerCompanyNo}
+            emptyMessage="거래중인 구매사가 없습니다."
+            emptyHint="구매사가 보낸 거래 요청을 거래처 메뉴에서 수락하면 여기에 나타납니다."
+            emptyAction={
+              <Link to="/company/connections">
+                <Button size="sm">거래 요청 확인</Button>
+              </Link>
+            }
+          />
           <Pagination page={page} hasNext={hasNext} onPrev={prevPage} onNext={nextPage} />
         </>
       )}

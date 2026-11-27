@@ -1,39 +1,80 @@
 import { Link } from 'react-router-dom'
-import { Bell, LogOut } from 'lucide-react'
+import { Bell, Building2, LogOut, Menu } from 'lucide-react'
 import { useAuthStore } from '@/stores/useAuthStore'
+import { useUnreadStore } from '@/stores/useUnreadStore'
+import { CountBadge } from '@/components/common/CountBadge'
 import { useLogout } from '@/hooks/useLogout'
-import { Button } from '@/components/common/Button'
-import { ModeSwitcher } from './ModeSwitcher'
+import { isUnaffiliated } from '@/lib/company'
+import { MyStatusMenu } from './MyStatusMenu'
 
-export function Topbar() {
+export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const user = useAuthStore((s) => s.user)
   const logout = useLogout()
+  const alarmCount = useUnreadStore((s) => s.alarmCount)
+  const unaffiliated = user != null && isUnaffiliated(user.companyNo)
 
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white/80 px-6 py-3 backdrop-blur">
-      <ModeSwitcher />
-      <div className="flex items-center gap-3">
+    <header className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 md:px-6">
+      <div className="flex min-w-0 items-center gap-2">
+        <button
+          onClick={onOpenMenu}
+          aria-label="메뉴 열기"
+          className="rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+        {/* 지금 어느 회사로 일하고 있는지 항상 보이게 */}
+        {unaffiliated ? (
+          <Link
+            to="/company/directory"
+            className="truncate rounded-full bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-800 ring-1 ring-inset ring-amber-200 hover:bg-amber-100"
+          >
+            소속 회사가 없습니다 · 회사 찾기 →
+          </Link>
+        ) : (
+          <Link
+            to="/company"
+            className="flex min-w-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+          >
+            <Building2 className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">{user?.companyName ?? ''}</span>
+          </Link>
+        )}
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2">
+        <MyStatusMenu />
         <Link
           to="/alarms"
-          className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
-          aria-label="알림함"
+          className="relative rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+          aria-label="알림"
+          title="알림"
         >
-          <Bell className="h-4.5 w-4.5" strokeWidth={2} />
+          <Bell className="h-5 w-5" strokeWidth={2} />
+          <CountBadge count={alarmCount} className="absolute -right-1 -top-0.5 ring-2 ring-white" />
         </Link>
-        <div className="h-6 w-px bg-slate-200" />
-        <Link to="/profile" className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-slate-100">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">
-            {user?.name?.slice(0, 1) ?? '?'}
+        <Link
+          to="/profile"
+          className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-slate-100"
+          title="내 프로필"
+        >
+          <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-brand-600 text-xs font-semibold text-white">
+            {user?.imageUrl ? (
+              <img src={user.imageUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              (user?.name?.slice(0, 1) ?? '?')
+            )}
           </span>
-          <span className="text-sm">
-            <span className="block font-medium text-slate-800">{user?.name ?? '사용자'}</span>
-            <span className="block text-xs text-slate-400">{user?.companyName ?? ''}</span>
-          </span>
+          <span className="hidden text-sm font-medium text-slate-800 sm:block">{user?.name ?? '사용자'}</span>
         </Link>
-        <Button variant="ghost" size="sm" onClick={logout}>
-          <LogOut className="h-3.5 w-3.5" strokeWidth={2} />
-          로그아웃
-        </Button>
+        <button
+          onClick={logout}
+          className="rounded-md p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          aria-label="로그아웃"
+          title="로그아웃"
+        >
+          <LogOut className="h-4 w-4" strokeWidth={2} />
+        </button>
       </div>
     </header>
   )

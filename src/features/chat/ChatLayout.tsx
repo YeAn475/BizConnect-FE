@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { MessageSquarePlus, Search, Users } from 'lucide-react'
@@ -10,9 +10,26 @@ import { Spinner } from '@/components/common/Spinner'
 import { getErrorMessage } from '@/lib/errorMessage'
 import clsx from 'clsx'
 import { GroupChatModal } from './GroupChatModal'
+import { useAuthStore } from '@/stores/useAuthStore'
+import { getChatroomDisplayName, isDirectRoomWith } from './chatroomName'
+import { CountBadge } from '@/components/common/CountBadge'
+import { CHAT_CHANGED_EVENT } from '@/hooks/useRealtimeNotifications'
+import { UserStatusBadge } from '@/components/common/UserStatusBadge'
+
+// 상세 페이지(Outlet)와 채팅방 목록을 공유하기 위한 context
+export interface ChatOutletContext {
+  rooms: ChatroomListItem[]
+  reloadRooms: () => void
+  // 채팅방 초대 모달에서 사용
+  friends: FriendListItem[]
+}
+
+// 방 목록은 실시간 신호(CHAT_CHANGED_EVENT)로 갱신하고, 폴링은 연결이 끊겼을 때의 안전망
+const ROOM_REFRESH_INTERVAL_MS = 60_000
 
 export function ChatLayout() {
   const navigate = useNavigate()
+  const myUserNo = useAuthStore((s) => s.user?.userNo)
   const [friends, setFriends] = useState<FriendListItem[]>([])
   const [loadingFriends, setLoadingFriends] = useState(true)
   const [keyword, setKeyword] = useState('')
@@ -33,35 +50,49 @@ export function ChatLayout() {
       .finally(() => setLoadingFriends(false))
   }
 
-  function loadRooms() {
-    setLoadingRooms(true)
-    chatroomApi
+  // silent: 주기적 갱신 시에는 스피너/에러 토스트를 띄우지 않음
+  const loadRooms = useCallback((silent = false) => {
+    if (!silent) setLoadingRooms(true)
+    return chatroomApi
       .joined({ page: 0, size: 100 })
       .then(setRooms)
-      .catch((error) => toast.error(getErrorMessage(error)))
-      .finally(() => setLoadingRooms(false))
-  }
+      .catch((error) => {
+        if (!silent) toast.error(getErrorMessage(error))
+      })
+      .finally(() => {
+        if (!silent) setLoadingRooms(false)
+      })
+  }, [])
 
   useEffect(loadFriends, [])
-  useEffect(loadRooms, [])
+  useEffect(() => {
+    loadRooms()
+    const timer = window.setInterval(() => loadRooms(true), ROOM_REFRESH_INTERVAL_MS)
+    // 새 메시지(다른 방)·초대·새 대화방 → 목록과 안 읽음 수 즉시 갱신
+    const onChatChanged = () => loadRooms(true)
+    window.addEventListener(CHAT_CHANGED_EVENT, onChatChanged)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener(CHAT_CHANGED_EVENT, onChatChanged)
+    }
+  }, [loadRooms])
 
   const filteredFriends = friends.filter((f) => f.name.includes(keyword) || f.companyName.includes(keyword))
 
-  // 친구와의 1:1 대화방을 찾는 기준: 이 앱은 채팅방 멤버 목록을 조회하는 API가 없어서,
-  // "내가 참여중인 방 중 이름이 그 친구 이름과 완전히 같은 방"을 1:1 대화방으로 간주하는
-  // 방식으로 근사한다 (완벽하지는 않지만 동명이인/그룹방 이름 충돌이 드문 소규모 조직용으로는 충분).
+  // 친구와의 1:1 대화방: 목록에 이미 있으면 바로 이동, 없으면 서버에서 찾거나 생성한다.
+  // (기존에는 "방 이름 == 친구 이름"으로 찾았는데, 상대방 쪽에서는 방 이름이 자기 이름이라
+  //  상대가 다시 메시지를 보내면 같은 상대와의 방이 중복 생성되는 문제가 있었음)
   async function handleMessageFriend(friend: FriendListItem) {
     setMenuForUserNo(null)
     setMessagingUserNo(friend.userNo)
     try {
-      const existing = rooms.find((r) => r.name === friend.name)
+      const existing = rooms.find((r) => isDirectRoomWith(r, friend.userNo))
       if (existing) {
         navigate(`/chat/${existing.chatroomNo}`)
         return
       }
-      const res = await chatroomApi.create(friend.name, [friend.userNo])
-      toast.success(res.message || '대화방이 생성되었습니다.')
-      loadRooms()
+      const res = await chatroomApi.openDirect(friend.userNo)
+      await loadRooms(true)
       navigate(`/chat/${res.chatroomNo}`)
     } catch (error) {
       toast.error(getErrorMessage(error))
@@ -110,7 +141,10 @@ export function ChatLayout() {
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-slate-800">{friend.name}</span>
+                        <span className="flex items-center gap-1.5 truncate text-sm font-medium text-slate-800">
+                          {friend.name}
+                          <UserStatusBadge status={friend.userStatus} compact />
+                        </span>
                         <span className="block truncate text-xs text-slate-400">{friend.companyName}</span>
                       </span>
                       {messagingUserNo === friend.userNo && (
@@ -172,7 +206,11 @@ export function ChatLayout() {
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500">
                         <Users className="h-4 w-4" strokeWidth={2} />
                       </span>
-                      <span className="truncate font-medium">{room.name}</span>
+                      <span className="min-w-0 flex-1 truncate font-medium">
+                        {getChatroomDisplayName(room, myUserNo)}
+                      </span>
+                      {/* 안 읽은 메시지 수 (최대 999+) */}
+                      <CountBadge count={room.unreadCount} />
                     </NavLink>
                   </li>
                 ))}
@@ -183,7 +221,7 @@ export function ChatLayout() {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <Outlet />
+        <Outlet context={{ rooms, reloadRooms: () => loadRooms(true), friends } satisfies ChatOutletContext} />
       </div>
 
       <GroupChatModal

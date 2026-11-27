@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { authApi } from '@/api/authApi'
 import { userApi } from '@/api/userApi'
@@ -7,13 +7,13 @@ import { useAuthStore } from '@/stores/useAuthStore'
 import { Button } from '@/components/common/Button'
 import { Input } from '@/components/common/Input'
 import { getErrorMessage } from '@/lib/errorMessage'
+import { resetStatusPrompt } from '@/lib/statusPrompt'
 
 export function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const location = useLocation()
   const setTokens = useAuthStore((s) => s.setTokens)
   const setUser = useAuthStore((s) => s.setUser)
 
@@ -25,8 +25,9 @@ export function LoginPage() {
       setTokens(tokens)
       const profile = await userApi.getProfile()
       setUser(profile)
-      const from = (location.state as { from?: Location })?.from?.pathname ?? '/'
-      navigate(from, { replace: true })
+      // 로그인할 때마다 근무 상태(출근)를 다시 물어봄
+      resetStatusPrompt()
+      navigate('/', { replace: true })
     } catch (error) {
       toast.error(getErrorMessage(error, '로그인에 실패했습니다.'))
     } finally {
@@ -63,6 +64,9 @@ export function LoginPage() {
         <Link to="/signup" className="font-medium text-slate-900 hover:underline">
           회원가입
         </Link>
+      </p>
+      <p className="text-center text-xs text-slate-400">
+        비밀번호를 잊으셨나요? 소속 회사의 회사관리자에게 비밀번호 초기화를 요청하세요.
       </p>
     </form>
   )

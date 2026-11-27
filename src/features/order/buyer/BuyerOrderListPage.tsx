@@ -51,8 +51,8 @@ export function BuyerOrderListPage() {
   return (
     <div>
       <PageHeader
-        title="주문 내역"
-        description="공급사에 발주한 주문 목록입니다."
+        title="내 주문"
+        description="우리 회사가 넣은 주문입니다. 공급사가 승인하기 전(대기중)에는 수정·취소할 수 있어요."
         action={
           <Link to="/buyer/orders/new">
             <Button size="sm">새 주문</Button>
@@ -63,7 +63,17 @@ export function BuyerOrderListPage() {
         <Spinner />
       ) : (
         <>
-          <Table columns={columns} rows={orders} rowKey={(r) => r.orderNo} emptyMessage="주문 내역이 없습니다." />
+          <Table
+            columns={columns}
+            rows={orders}
+            rowKey={(r) => r.orderNo}
+            emptyMessage="아직 넣은 주문이 없습니다."
+            emptyAction={
+              <Link to="/buyer/orders/new">
+                <Button size="sm">첫 주문 넣기</Button>
+              </Link>
+            }
+          />
           <Pagination page={page} hasNext={hasNext} onPrev={prevPage} onNext={nextPage} />
         </>
       )}

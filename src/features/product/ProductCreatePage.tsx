@@ -1,8 +1,7 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { productApi } from '@/api/productApi'
-import { useAuthStore } from '@/stores/useAuthStore'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Card } from '@/components/common/Card'
 import { Input, Textarea } from '@/components/common/Input'
@@ -10,8 +9,8 @@ import { Button } from '@/components/common/Button'
 import { getErrorMessage } from '@/lib/errorMessage'
 
 export function ProductCreatePage() {
-  const companyName = useAuthStore((s) => s.user?.companyName ?? '')
   const navigate = useNavigate()
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [form, setForm] = useState({
     name: '',
     unit: '',
@@ -21,19 +20,28 @@ export function ProductCreatePage() {
     content: '',
     price: '',
   })
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   function update<K extends keyof typeof form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }))
   }
 
+  function handleImageSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setImageFile(file)
+    setImagePreview(URL.createObjectURL(file))
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setLoading(true)
     try {
-      await productApi.create({ ...form, companyName, price: Number(form.price) })
-      toast.success('상품이 등록되었습니다. 목록에서 이미지를 추가할 수 있습니다.')
-      navigate('/supplier/products')
+      const res = await productApi.create({ ...form, price: Number(form.price) }, imageFile ?? undefined)
+      toast.success(res.message || '상품이 등록되었습니다.')
+      navigate(`/supplier/products/${res.productNo}`)
     } catch (error) {
       toast.error(getErrorMessage(error))
     } finally {
@@ -43,9 +51,24 @@ export function ProductCreatePage() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <PageHeader title="상품 등록" description="등록 후 상품 상세 화면에서 이미지를 업로드할 수 있습니다." />
+      <PageHeader title="상품 등록" />
       <Card>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div>
+            <p className="mb-1 text-sm font-medium text-slate-700">상품 이미지</p>
+            <div className="mb-2 flex h-40 items-center justify-center overflow-hidden rounded-md bg-slate-100">
+              {imagePreview ? (
+                <img src={imagePreview} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <span className="text-sm text-slate-400">이미지 없음</span>
+              )}
+            </div>
+            <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} />
+            <Button type="button" variant="secondary" size="sm" onClick={() => fileInputRef.current?.click()}>
+              {imageFile ? '이미지 변경' : '이미지 선택'}
+            </Button>
+          </div>
+
           <Input label="상품명" value={form.name} onChange={(e) => update('name', e.target.value)} required />
           <Input label="단위" value={form.unit} onChange={(e) => update('unit', e.target.value)} placeholder="EA, BOX 등" required />
           <Input label="카테고리" value={form.category} onChange={(e) => update('category', e.target.value)} required />

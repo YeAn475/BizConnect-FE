@@ -15,6 +15,7 @@ export const cartSupplierApi = {
       .then((r) => r.data),
   updateUsage: (buyerCompanyNo: number, productNos: number[]) =>
     client
-      .patch<MessageResponse>('/admin/cart/update', { buyerCompanyNo, productNos })
+      // 백엔드가 @ParameterObject(쿼리 파라미터)로 받으므로 JSON body가 아니라 params로 보내야 함
+      .patch<MessageResponse>('/admin/cart/update', null, { params: { buyerCompanyNo, productNos } })
       .then((r) => r.data),
 }

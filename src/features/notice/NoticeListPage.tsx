@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useNoticeStore } from '@/stores/useNoticeStore'
+import { toast } from 'sonner'
+import { noticeApi } from '@/api/noticeApi'
 import type { Notice } from '@/types/notice'
+import { usePagination } from '@/hooks/usePagination'
+import { usePermission } from '@/lib/permissions'
+import { getErrorMessage } from '@/lib/errorMessage'
 import { PageHeader } from '@/components/common/PageHeader'
-import { MockNotice } from '@/components/common/MockNotice'
 import { Table, type Column } from '@/components/common/Table'
 import { Button } from '@/components/common/Button'
+import { Pagination } from '@/components/common/Pagination'
+import { Spinner } from '@/components/common/Spinner'
 import { formatDate } from '@/lib/date'
 
 const columns: Column<Notice>[] = [
@@ -24,25 +29,51 @@ const columns: Column<Notice>[] = [
 ]
 
 export function NoticeListPage() {
-  const list = useNoticeStore((s) => s.list)
+  const { page, size, hasNext, applyResultLength, nextPage, prevPage } = usePagination(10)
+  const canManage = usePermission('manageNotice')
   const [notices, setNotices] = useState<Notice[]>([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    list(0, 50).then(setNotices)
-  }, [list])
+    function load() {
+      setLoading(true)
+      noticeApi
+        .list({ page, size })
+        .then((data) => {
+          setNotices(data)
+          applyResultLength(data.length)
+        })
+        .catch((error) => toast.error(getErrorMessage(error)))
+        .finally(() => setLoading(false))
+    }
+    load()
+  }, [page, size, applyResultLength])
 
   return (
     <div>
       <PageHeader
         title="공지사항"
         action={
-          <Link to="/notices/new">
-            <Button size="sm">공지 작성</Button>
-          </Link>
+          canManage && (
+            <Link to="/notices/new">
+              <Button size="sm">공지 작성</Button>
+            </Link>
+          )
         }
       />
-      <MockNotice />
-      <Table columns={columns} rows={notices} rowKey={(n) => n.noticeNo} emptyMessage="등록된 공지사항이 없습니다." />
+      {loading ? (
+        <Spinner />
+      ) : (
+        <>
+          <Table
+            columns={columns}
+            rows={notices}
+            rowKey={(n) => n.noticeNo}
+            emptyMessage="등록된 공지사항이 없습니다."
+          />
+          <Pagination page={page} hasNext={hasNext} onPrev={prevPage} onNext={nextPage} />
+        </>
+      )}
     </div>
   )
 }

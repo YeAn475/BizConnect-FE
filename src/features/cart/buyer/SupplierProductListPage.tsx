@@ -34,7 +34,7 @@ export function SupplierProductListPage() {
 
   return (
     <div>
-      <PageHeader title="공급사 상품 목록" description="주문은 '주문 내역 > 새 주문'에서 진행할 수 있습니다." />
+      <PageHeader title="공급사 상품 목록" description="주문은 '내 주문 > 새 주문'에서 진행할 수 있습니다." />
       {loading ? (
         <Spinner />
       ) : products.length === 0 ? (

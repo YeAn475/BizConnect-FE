@@ -49,12 +49,18 @@ export function SupplierOrderListPage() {
 
   return (
     <div>
-      <PageHeader title="주문 관리" description="거래처로부터 접수된 주문을 관리합니다." />
+      <PageHeader title="받은 주문" description="구매사가 넣은 주문입니다. 주문을 눌러 승인하거나 거절하세요." />
       {loading ? (
         <Spinner />
       ) : (
         <>
-          <Table columns={columns} rows={orders} rowKey={(r) => r.orderNo} emptyMessage="접수된 주문이 없습니다." />
+          <Table
+            columns={columns}
+            rows={orders}
+            rowKey={(r) => r.orderNo}
+            emptyMessage="받은 주문이 없습니다."
+            emptyHint="거래처가 주문하면 여기에 표시되고 알림으로도 알려드려요."
+          />
           <Pagination page={page} hasNext={hasNext} onPrev={prevPage} onNext={nextPage} />
         </>
       )}

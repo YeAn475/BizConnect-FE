@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { cartBuyerApi } from '@/api/cartBuyerApi'
 import { orderBuyerApi } from '@/api/orderBuyerApi'
@@ -70,7 +70,17 @@ export function BuyerOrderCreatePage() {
   }
 
   if (suppliers.length === 0) {
-    return <EmptyState title="주문할 수 있는 공급사가 없습니다." description="공급사 카탈로그에서 거래처를 먼저 확인해주세요." />
+    return (
+      <EmptyState
+        title="주문할 수 있는 공급사가 없습니다."
+        description="공급사와 거래처로 연결되어야 주문할 수 있어요. 회사 찾기에서 공급사에 거래를 요청하세요."
+        action={
+          <Link to="/company/directory">
+            <Button size="sm">공급사 찾기</Button>
+          </Link>
+        }
+      />
+    )
   }
 
   return (

@@ -25,6 +25,8 @@ export interface FriendListItem {
   companyName: string
   imageUrl: string | null
   friendSince: string
+  // 근무 상태 이름 (근무중/퇴근/휴가/병가/퇴사)
+  userStatus: string | null
 }
 
 export interface FriendDetail {

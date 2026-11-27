@@ -1,5 +1,6 @@
 export interface Notice {
   noticeNo: number
+  userNo: number
   author: string
   title: string
   content: string

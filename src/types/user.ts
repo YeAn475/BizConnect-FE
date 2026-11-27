@@ -8,10 +8,15 @@ export interface SignupRequest {
 }
 
 export interface UserProfile {
+  userNo: number
   name: string
+  roleNo: number
   roleName: string
+  companyNo: number
   companyName: string
   positionName: string
+  // 근무 상태 (1 근무중, 2 퇴근, 3 휴가, 4 병가, 5 퇴사)
+  userStatusNo: number
   userStatus: string
   email: string
   phoneNumber: string
@@ -31,4 +36,9 @@ export interface PasswordUpdateRequest {
   password: string
   newPassword: string
   confirmPassword: string
+}
+
+export interface UserStatusOption {
+  userStatusNo: number
+  name: string
 }

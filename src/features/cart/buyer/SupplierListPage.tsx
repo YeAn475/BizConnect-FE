@@ -5,6 +5,7 @@ import { cartBuyerApi } from '@/api/cartBuyerApi'
 import type { SupplierListItem } from '@/types/cart'
 import { usePagination } from '@/hooks/usePagination'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Button } from '@/components/common/Button'
 import { Table, type Column } from '@/components/common/Table'
 import { Pagination } from '@/components/common/Pagination'
 import { Spinner } from '@/components/common/Spinner'
@@ -45,7 +46,15 @@ export function SupplierListPage() {
 
   return (
     <div>
-      <PageHeader title="공급사 카탈로그" description="우리 회사에 상품을 공급하는 거래처 목록입니다." />
+      <PageHeader
+        title="주문하기"
+        description="거래중인 공급사를 고르면 주문할 수 있는 상품이 보입니다."
+        action={
+          <Link to="/buyer/orders/new">
+            <Button size="sm">바로 주문서 쓰기</Button>
+          </Link>
+        }
+      />
       {loading ? (
         <Spinner />
       ) : (
@@ -54,7 +63,13 @@ export function SupplierListPage() {
             columns={columns}
             rows={suppliers}
             rowKey={(r) => r.supplierCompanyNo}
-            emptyMessage="연결된 공급사가 없습니다."
+            emptyMessage="거래중인 공급사가 없습니다."
+            emptyHint="공급사에 거래를 요청하고, 공급사가 수락하면 여기에 나타납니다. (거래 요청은 회사 관리자가 할 수 있어요)"
+            emptyAction={
+              <Link to="/company/directory">
+                <Button size="sm">공급사 찾기</Button>
+              </Link>
+            }
           />
           <Pagination page={page} hasNext={hasNext} onPrev={prevPage} onNext={nextPage} />
         </>

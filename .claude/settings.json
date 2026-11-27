@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/iseonghun/.gradle/caches -iname \"spring-security-messaging*.jar\" 2>/dev/null)",
+      "Read(//Users/iseonghun/.gradle/caches/**)",
+      "Bash(find /Users/iseonghun/.gradle/caches -iname \"spring-security-*.jar\" 2>/dev/null | sed 's/.*\\\\///' *)",
+      "Bash(node test_ws.mjs)",
+      "Bash(ps -o pid,command -p 48249)",
+      "Bash(ps -ww -p 48249 -o command=)"
+    ]
+  }
+}

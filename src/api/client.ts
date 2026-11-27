@@ -9,7 +9,9 @@ export function setNavigateToLogin(fn: () => void) {
   navigateToLogin = fn
 }
 
-export const client = axios.create({ baseURL: '/api' })
+// Spring은 배열 쿼리를 `productNo=1&productNo=2` 형태로 받는다.
+// axios 기본값(`productNo[]=1&productNo[]=2`)은 List<Long>에 바인딩되지 않으므로 indexes: null 로 지정.
+export const client = axios.create({ baseURL: '/api', paramsSerializer: { indexes: null } })
 
 // Separate instance with no interceptors, used only for the refresh call itself,
 // so a failed refresh can't recursively trigger another refresh attempt.
@@ -40,6 +42,19 @@ async function refreshTokens(): Promise<LoginResponse> {
   return data
 }
 
+/**
+ * 여러 곳에서 동시에 호출돼도 refresh 요청은 한 번만 나가도록 공유한다.
+ * (HTTP 401 인터셉터와 WebSocket 재연결에서 같이 사용)
+ */
+export async function refreshAccessToken(): Promise<LoginResponse> {
+  refreshPromise ??= refreshTokens().finally(() => {
+    refreshPromise = null
+  })
+  const tokens = await refreshPromise
+  useAuthStore.getState().setTokens(tokens)
+  return tokens
+}
+
 client.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -52,11 +67,7 @@ client.interceptors.response.use(
     originalConfig._retried = true
 
     try {
-      refreshPromise ??= refreshTokens().finally(() => {
-        refreshPromise = null
-      })
-      const tokens = await refreshPromise
-      useAuthStore.getState().setTokens(tokens)
+      const tokens = await refreshAccessToken()
       originalConfig.headers.set('Authorization', `Bearer ${tokens.accessToken}`)
       return client(originalConfig)
     } catch (refreshError) {

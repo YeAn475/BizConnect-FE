@@ -12,6 +12,7 @@ import { ProfilePage } from '@/features/profile/ProfilePage'
 
 import { CompanyInfoPage } from '@/features/company/CompanyInfoPage'
 import { CompanyDirectoryPage } from '@/features/company/CompanyDirectoryPage'
+import { ConnectionsPage } from '@/features/company/ConnectionsPage'
 import { CompanyRequestPage } from '@/features/company/CompanyRequestPage'
 
 import { AlarmListPage } from '@/features/alarm/AlarmListPage'
@@ -22,6 +23,7 @@ import { FriendRequestsPage } from '@/features/friend/FriendRequestsPage'
 import { FriendDetailPage } from '@/features/friend/FriendDetailPage'
 
 import { ChatLayout } from '@/features/chat/ChatLayout'
+import { RequirePermission } from './RequirePermission'
 import { ChatEmptyState } from '@/features/chat/ChatEmptyState'
 import { ChatroomDetailPage } from '@/features/chat/ChatroomDetailPage'
 
@@ -29,7 +31,7 @@ import { NoticeListPage } from '@/features/notice/NoticeListPage'
 import { NoticeDetailPage } from '@/features/notice/NoticeDetailPage'
 import { NoticeFormPage } from '@/features/notice/NoticeFormPage'
 
-import { ScheduleListPage } from '@/features/schedule/ScheduleListPage'
+import { ScheduleCalendarPage } from '@/features/schedule/ScheduleCalendarPage'
 import { ScheduleDetailPage } from '@/features/schedule/ScheduleDetailPage'
 import { ScheduleFormPage } from '@/features/schedule/ScheduleFormPage'
 
@@ -75,6 +77,14 @@ export const router = createBrowserRouter([
 
           { path: '/company', element: <CompanyInfoPage /> },
           { path: '/company/directory', element: <CompanyDirectoryPage /> },
+          {
+            path: '/company/connections',
+            element: (
+              <RequirePermission permission="manageCompany">
+                <ConnectionsPage />
+              </RequirePermission>
+            ),
+          },
           { path: '/company/request', element: <CompanyRequestPage /> },
 
           { path: '/alarms', element: <AlarmListPage /> },
@@ -94,13 +104,28 @@ export const router = createBrowserRouter([
           },
 
           { path: '/notices', element: <NoticeListPage /> },
-          { path: '/notices/new', element: <NoticeFormPage /> },
+          {
+            path: '/notices/new',
+            element: (
+              <RequirePermission permission="manageNotice">
+                <NoticeFormPage />
+              </RequirePermission>
+            ),
+          },
           { path: '/notices/:noticeNo', element: <NoticeDetailPage /> },
-          { path: '/notices/:noticeNo/edit', element: <NoticeFormPage /> },
+          {
+            path: '/notices/:noticeNo/edit',
+            element: (
+              <RequirePermission permission="manageNotice">
+                <NoticeFormPage />
+              </RequirePermission>
+            ),
+          },
 
-          { path: '/schedules', element: <ScheduleListPage /> },
+          { path: '/schedules', element: <ScheduleCalendarPage /> },
           { path: '/schedules/new', element: <ScheduleFormPage /> },
           { path: '/schedules/:scheduleNo', element: <ScheduleDetailPage /> },
+          { path: '/schedules/:scheduleNo/edit', element: <ScheduleFormPage /> },
 
           { path: '/inquiries', element: <InquiryListPage /> },
           { path: '/inquiries/new', element: <InquiryFormPage /> },
@@ -116,10 +141,31 @@ export const router = createBrowserRouter([
 
           { path: '/supplier', element: <ProductListPage /> },
           { path: '/supplier/products', element: <ProductListPage /> },
-          { path: '/supplier/products/new', element: <ProductCreatePage /> },
+          {
+            path: '/supplier/products/new',
+            element: (
+              <RequirePermission permission="createProduct">
+                <ProductCreatePage />
+              </RequirePermission>
+            ),
+          },
           { path: '/supplier/products/:productNo', element: <ProductDetailPage /> },
-          { path: '/supplier/assignments', element: <SupplierAssignmentsListPage /> },
-          { path: '/supplier/assignments/:buyerCompanyNo', element: <SupplierAssignmentDetailPage /> },
+          {
+            path: '/supplier/assignments',
+            element: (
+              <RequirePermission permission="manageAssignments">
+                <SupplierAssignmentsListPage />
+              </RequirePermission>
+            ),
+          },
+          {
+            path: '/supplier/assignments/:buyerCompanyNo',
+            element: (
+              <RequirePermission permission="manageAssignments">
+                <SupplierAssignmentDetailPage />
+              </RequirePermission>
+            ),
+          },
           { path: '/supplier/orders', element: <SupplierOrderListPage /> },
           { path: '/supplier/orders/:orderNo', element: <SupplierOrderDetailPage /> },
         ],

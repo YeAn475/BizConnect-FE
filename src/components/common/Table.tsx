@@ -13,11 +13,28 @@ interface TableProps<T> {
   rowKey: (row: T) => string | number
   onRowClick?: (row: T) => void
   emptyMessage?: string
+  // 비어 있을 때 다음에 할 일 안내 (한 줄 설명 + 버튼)
+  emptyHint?: string
+  emptyAction?: ReactNode
 }
 
-export function Table<T>({ columns, rows, rowKey, onRowClick, emptyMessage = '데이터가 없습니다.' }: TableProps<T>) {
+export function Table<T>({
+  columns,
+  rows,
+  rowKey,
+  onRowClick,
+  emptyMessage = '데이터가 없습니다.',
+  emptyHint,
+  emptyAction,
+}: TableProps<T>) {
   if (rows.length === 0) {
-    return <div className="rounded-xl border border-dashed border-slate-300 py-16 text-center text-sm text-slate-400">{emptyMessage}</div>
+    return (
+      <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+        <p className="text-[15px] font-medium text-slate-700">{emptyMessage}</p>
+        {emptyHint && <p className="max-w-md text-sm text-slate-500">{emptyHint}</p>}
+        {emptyAction && <div className="mt-2">{emptyAction}</div>}
+      </div>
+    )
   }
 
   return (
