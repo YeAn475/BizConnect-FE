@@ -28,6 +28,8 @@ export interface NavItem {
   permission?: Permission
   // 안 읽은 개수 배지 종류
   badge?: 'alarm' | 'chat'
+  // 회사에 소속되어야 쓸 수 있는 메뉴 ("회사 소속 아님"이면 비활성화)
+  requiresCompany?: boolean
 }
 
 export interface NavGroup {
@@ -45,18 +47,43 @@ export const navGroups: NavGroup[] = [
   {
     title: '구매',
     items: [
-      { to: '/buyer/suppliers', label: '주문하기', hint: '거래중인 공급사의 상품을 보고 주문합니다', icon: ShoppingCart },
-      { to: '/buyer/orders', label: '내 주문', hint: '우리 회사가 넣은 주문과 진행 상태', icon: ClipboardList },
+      {
+        to: '/buyer/suppliers',
+        label: '주문하기',
+        requiresCompany: true,
+        hint: '거래중인 공급사의 상품을 보고 주문합니다',
+        icon: ShoppingCart,
+      },
+      {
+        to: '/buyer/orders',
+        label: '내 주문',
+        requiresCompany: true,
+        hint: '우리 회사가 넣은 주문과 진행 상태',
+        icon: ClipboardList,
+      },
     ],
   },
   {
     title: '판매',
     items: [
-      { to: '/supplier/orders', label: '받은 주문', hint: '구매사가 넣은 주문을 승인·거절합니다', icon: ClipboardCheck },
-      { to: '/supplier/products', label: '내 상품', hint: '우리 회사가 판매하는 상품', icon: Package },
+      {
+        to: '/supplier/orders',
+        label: '받은 주문',
+        requiresCompany: true,
+        hint: '구매사가 넣은 주문을 승인·거절합니다',
+        icon: ClipboardCheck,
+      },
+      {
+        to: '/supplier/products',
+        label: '내 상품',
+        requiresCompany: true,
+        hint: '우리 회사가 판매하는 상품',
+        icon: Package,
+      },
       {
         to: '/supplier/assignments',
         label: '거래처별 상품',
+        requiresCompany: true,
         hint: '구매사마다 보여줄 상품을 정합니다',
         icon: Share2,
         permission: 'manageAssignments',
@@ -74,22 +101,34 @@ export const navGroups: NavGroup[] = [
   {
     title: '회사',
     items: [
-      { to: '/company', label: '우리 회사', hint: '회사 정보와 구성원, 가입 요청 관리', icon: Building2 },
+      {
+        to: '/company',
+        label: '우리 회사',
+        requiresCompany: true,
+        hint: '회사 정보와 구성원, 가입 요청 관리',
+        icon: Building2,
+      },
       {
         to: '/company/connections',
         label: '거래처',
+        requiresCompany: true,
         hint: '거래 요청을 수락하거나 보낸 요청을 확인합니다',
         icon: Handshake,
         permission: 'manageCompany',
       },
-      { to: '/company/directory', label: '회사 찾기', hint: '회사에 가입하거나 공급사에 거래를 요청합니다', icon: Building },
+      {
+        to: '/company/directory',
+        label: '회사 찾기',
+        hint: '회사에 가입하거나 공급사에 거래를 요청합니다',
+        icon: Building,
+      },
     ],
   },
   {
     title: '게시판',
     items: [
       { to: '/notices', label: '공지사항', hint: '운영팀 공지', icon: Megaphone },
-      { to: '/schedules', label: '일정', hint: '회사 사람들과 공유하는 캘린더', icon: Calendar },
+      { to: '/schedules', label: '일정', requiresCompany: true, hint: '회사 사람들과 공유하는 캘린더', icon: Calendar },
       { to: '/inquiries', label: '문의', hint: '운영팀에 질문하고 답변을 받습니다', icon: HelpCircle },
     ],
   },

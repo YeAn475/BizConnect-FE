@@ -224,13 +224,13 @@ export function DashboardPage() {
       <section>
         <h2 className="mb-3 text-base font-semibold text-slate-900">자주 쓰는 기능</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <QuickAction to="/buyer/orders/new" label="주문하기" icon={ShoppingCart} />
+          <QuickAction to="/buyer/orders/new" label="주문하기" icon={ShoppingCart} disabled={!affiliated} />
           <QuickAction to="/chat" label="채팅" icon={MessageSquare} />
-          <QuickAction to="/schedules/new" label="일정 등록" icon={Calendar} />
+          <QuickAction to="/schedules/new" label="일정 등록" icon={Calendar} disabled={!affiliated} />
           <QuickAction to="/company/directory" label="회사 찾기" icon={Building} />
           <QuickAction to="/inquiries/new" label="문의하기" icon={HelpCircle} />
           {canCreateProduct ? (
-            <QuickAction to="/supplier/products/new" label="상품 등록" icon={Package} />
+            <QuickAction to="/supplier/products/new" label="상품 등록" icon={Package} disabled={!affiliated} />
           ) : (
             <QuickAction to="/friends/search" label="친구 찾기" icon={UserPlus} />
           )}
@@ -336,7 +336,29 @@ function GuideCard({ steps }: { steps: GuideStep[] }) {
   )
 }
 
-function QuickAction({ to, label, icon: Icon }: { to: string; label: string; icon: LucideIcon }) {
+function QuickAction({
+  to,
+  label,
+  icon: Icon,
+  disabled,
+}: {
+  to: string
+  label: string
+  icon: LucideIcon
+  disabled?: boolean
+}) {
+  if (disabled) {
+    return (
+      <div
+        title="회사에 소속된 뒤 이용할 수 있어요"
+        aria-disabled="true"
+        className="flex cursor-not-allowed flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-sm font-medium text-slate-400"
+      >
+        <Icon className="h-5 w-5 text-slate-300" strokeWidth={2} />
+        {label}
+      </div>
+    )
+  }
   return (
     <Link
       to={to}

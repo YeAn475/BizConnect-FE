@@ -4,7 +4,7 @@ import { useAuthStore } from '@/stores/useAuthStore'
 import { useUnreadStore } from '@/stores/useUnreadStore'
 import { CountBadge } from '@/components/common/CountBadge'
 import { useLogout } from '@/hooks/useLogout'
-import { isUnaffiliated } from '@/lib/company'
+import { isUnaffiliated, companyLabel } from '@/lib/company'
 import { MyStatusMenu } from './MyStatusMenu'
 
 export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
@@ -37,7 +37,7 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
             className="flex min-w-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
           >
             <Building2 className="h-4 w-4 shrink-0 text-slate-400" />
-            <span className="truncate">{user?.companyName ?? ''}</span>
+            <span className="truncate">{companyLabel(user?.companyName)}</span>
           </Link>
         )}
       </div>

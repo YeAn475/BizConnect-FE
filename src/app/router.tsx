@@ -24,6 +24,7 @@ import { FriendDetailPage } from '@/features/friend/FriendDetailPage'
 
 import { ChatLayout } from '@/features/chat/ChatLayout'
 import { RequirePermission } from './RequirePermission'
+import { RequireCompany } from './RequireCompany'
 import { ChatEmptyState } from '@/features/chat/ChatEmptyState'
 import { ChatroomDetailPage } from '@/features/chat/ChatroomDetailPage'
 
@@ -75,14 +76,23 @@ export const router = createBrowserRouter([
           { index: true, element: <DashboardPage /> },
           { path: '/profile', element: <ProfilePage /> },
 
-          { path: '/company', element: <CompanyInfoPage /> },
+          {
+            path: '/company',
+            element: (
+              <RequireCompany>
+                <CompanyInfoPage />
+              </RequireCompany>
+            ),
+          },
           { path: '/company/directory', element: <CompanyDirectoryPage /> },
           {
             path: '/company/connections',
             element: (
-              <RequirePermission permission="manageCompany">
-                <ConnectionsPage />
-              </RequirePermission>
+              <RequireCompany>
+                <RequirePermission permission="manageCompany">
+                  <ConnectionsPage />
+                </RequirePermission>
+              </RequireCompany>
             ),
           },
           { path: '/company/request', element: <CompanyRequestPage /> },
@@ -122,52 +132,170 @@ export const router = createBrowserRouter([
             ),
           },
 
-          { path: '/schedules', element: <ScheduleCalendarPage /> },
-          { path: '/schedules/new', element: <ScheduleFormPage /> },
-          { path: '/schedules/:scheduleNo', element: <ScheduleDetailPage /> },
-          { path: '/schedules/:scheduleNo/edit', element: <ScheduleFormPage /> },
+          {
+            path: '/schedules',
+            element: (
+              <RequireCompany>
+                <ScheduleCalendarPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/schedules/new',
+            element: (
+              <RequireCompany>
+                <ScheduleFormPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/schedules/:scheduleNo',
+            element: (
+              <RequireCompany>
+                <ScheduleDetailPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/schedules/:scheduleNo/edit',
+            element: (
+              <RequireCompany>
+                <ScheduleFormPage />
+              </RequireCompany>
+            ),
+          },
 
           { path: '/inquiries', element: <InquiryListPage /> },
           { path: '/inquiries/new', element: <InquiryFormPage /> },
           { path: '/inquiries/:inquiryNo', element: <InquiryDetailPage /> },
 
-          { path: '/buyer', element: <SupplierListPage /> },
-          { path: '/buyer/suppliers', element: <SupplierListPage /> },
-          { path: '/buyer/suppliers/:supplierCompanyNo', element: <SupplierProductListPage /> },
-          { path: '/buyer/suppliers/:supplierCompanyNo/:productNo', element: <BuyerProductDetailPage /> },
-          { path: '/buyer/orders', element: <BuyerOrderListPage /> },
-          { path: '/buyer/orders/new', element: <BuyerOrderCreatePage /> },
-          { path: '/buyer/orders/:orderNo', element: <BuyerOrderDetailPage /> },
+          {
+            path: '/buyer',
+            element: (
+              <RequireCompany>
+                <SupplierListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/suppliers',
+            element: (
+              <RequireCompany>
+                <SupplierListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/suppliers/:supplierCompanyNo',
+            element: (
+              <RequireCompany>
+                <SupplierProductListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/suppliers/:supplierCompanyNo/:productNo',
+            element: (
+              <RequireCompany>
+                <BuyerProductDetailPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/orders',
+            element: (
+              <RequireCompany>
+                <BuyerOrderListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/orders/new',
+            element: (
+              <RequireCompany>
+                <BuyerOrderCreatePage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/buyer/orders/:orderNo',
+            element: (
+              <RequireCompany>
+                <BuyerOrderDetailPage />
+              </RequireCompany>
+            ),
+          },
 
-          { path: '/supplier', element: <ProductListPage /> },
-          { path: '/supplier/products', element: <ProductListPage /> },
+          {
+            path: '/supplier',
+            element: (
+              <RequireCompany>
+                <ProductListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/supplier/products',
+            element: (
+              <RequireCompany>
+                <ProductListPage />
+              </RequireCompany>
+            ),
+          },
           {
             path: '/supplier/products/new',
             element: (
-              <RequirePermission permission="createProduct">
-                <ProductCreatePage />
-              </RequirePermission>
+              <RequireCompany>
+                <RequirePermission permission="createProduct">
+                  <ProductCreatePage />
+                </RequirePermission>
+              </RequireCompany>
             ),
           },
-          { path: '/supplier/products/:productNo', element: <ProductDetailPage /> },
+          {
+            path: '/supplier/products/:productNo',
+            element: (
+              <RequireCompany>
+                <ProductDetailPage />
+              </RequireCompany>
+            ),
+          },
           {
             path: '/supplier/assignments',
             element: (
-              <RequirePermission permission="manageAssignments">
-                <SupplierAssignmentsListPage />
-              </RequirePermission>
+              <RequireCompany>
+                <RequirePermission permission="manageAssignments">
+                  <SupplierAssignmentsListPage />
+                </RequirePermission>
+              </RequireCompany>
             ),
           },
           {
             path: '/supplier/assignments/:buyerCompanyNo',
             element: (
-              <RequirePermission permission="manageAssignments">
-                <SupplierAssignmentDetailPage />
-              </RequirePermission>
+              <RequireCompany>
+                <RequirePermission permission="manageAssignments">
+                  <SupplierAssignmentDetailPage />
+                </RequirePermission>
+              </RequireCompany>
             ),
           },
-          { path: '/supplier/orders', element: <SupplierOrderListPage /> },
-          { path: '/supplier/orders/:orderNo', element: <SupplierOrderDetailPage /> },
+          {
+            path: '/supplier/orders',
+            element: (
+              <RequireCompany>
+                <SupplierOrderListPage />
+              </RequireCompany>
+            ),
+          },
+          {
+            path: '/supplier/orders/:orderNo',
+            element: (
+              <RequireCompany>
+                <SupplierOrderDetailPage />
+              </RequireCompany>
+            ),
+          },
         ],
       },
     ],

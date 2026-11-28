@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { toast } from 'sonner'
 import { friendApi } from '@/api/friendApi'
 import type { UserSearchResult } from '@/types/friend'
@@ -71,12 +72,16 @@ export function FriendSearchPage() {
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-900 text-sm font-semibold text-white">
-                  {r.imageUrl ? <img src={r.imageUrl} alt="" className="h-full w-full object-cover" /> : r.name.slice(0, 1)}
+                  {r.imageUrl ? (
+                    <img src={r.imageUrl} alt="" className="h-full w-full object-cover" />
+                  ) : (
+                    r.name.slice(0, 1)
+                  )}
                 </div>
                 <div className="text-sm">
                   <p className="font-medium text-slate-800">{r.name}</p>
                   <p className="text-slate-400">
-                    {r.companyName} · {r.email}
+                    {companyLabel(r.companyName)} · {r.email}
                   </p>
                 </div>
               </div>

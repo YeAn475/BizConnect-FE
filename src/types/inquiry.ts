@@ -14,7 +14,7 @@ export interface InquiryCategory {
 
 export interface Inquiry {
   inquiryNo: number
-  companyName: string
+  companyName: string | null
   userNo: number
   author: string
   categoryNo: number

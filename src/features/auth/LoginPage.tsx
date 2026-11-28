@@ -8,6 +8,7 @@ import { Button } from '@/components/common/Button'
 import { Input } from '@/components/common/Input'
 import { getErrorMessage } from '@/lib/errorMessage'
 import { resetStatusPrompt } from '@/lib/statusPrompt'
+import { isEmail } from '@/lib/passwordPolicy'
 
 export function LoginPage() {
   const [email, setEmail] = useState('')
@@ -19,9 +20,14 @@ export function LoginPage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    // 일반 사용자는 이메일, 관리자는 관리자 아이디(예: admin)로 로그인 — '@'가 있으면 이메일 형식 검사
+    if (email.includes('@') && !isEmail(email)) {
+      toast.error('이메일 형식이 올바르지 않습니다.')
+      return
+    }
     setLoading(true)
     try {
-      const tokens = await authApi.login({ email, password })
+      const tokens = await authApi.login({ email: email.trim(), password })
       setTokens(tokens)
       const profile = await userApi.getProfile()
       setUser(profile)
@@ -40,12 +46,14 @@ export function LoginPage() {
       <h1 className="text-lg font-semibold text-slate-900">로그인</h1>
       <Input
         id="email"
-        type="email"
+        type="text"
+        inputMode="email"
         label="이메일"
+        placeholder="name@company.com"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         required
-        autoComplete="email"
+        autoComplete="username"
       />
       <Input
         id="password"

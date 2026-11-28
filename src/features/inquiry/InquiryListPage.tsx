@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import clsx from 'clsx'
@@ -52,7 +53,7 @@ export function InquiryListPage() {
         ),
       },
       { key: 'categoryName', header: '분류', render: (i) => i.categoryName },
-      ...(isAdmin ? [{ key: 'companyName', header: '회사', render: (i: Inquiry) => i.companyName }] : []),
+      ...(isAdmin ? [{ key: 'companyName', header: '회사', render: (i: Inquiry) => companyLabel(i.companyName) }] : []),
       { key: 'author', header: '작성자', render: (i) => i.author },
       { key: 'status', header: '상태', render: (i) => <StatusBadge status={i.status} /> },
       { key: 'createdAt', header: '작성일', render: (i) => formatDate(i.createdAt) },

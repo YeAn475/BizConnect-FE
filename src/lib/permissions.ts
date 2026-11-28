@@ -20,14 +20,14 @@ const RULES = {
   approveCompanyRequest: [ROLE.COMPANY_ADMIN, ROLE.OPERATION_ADMIN, ROLE.DEV_ADMIN],
   // CompanyServiceImpl.updateCompany
   editCompany: [ROLE.COMPANY_ADMIN],
-  // CompanyServiceImpl.createCompanyAccount / createCompanyRegistration
-  registerCompanyDocs: [ROLE.COMPANY_ADMIN, ROLE.OPERATION_ADMIN, ROLE.DEV_ADMIN],
-  // ProductServiceImpl.createProduct
-  createProduct: [ROLE.OPERATION_ADMIN, ROLE.DEV_ADMIN],
+  // CompanyServiceImpl.createCompanyAccount / createCompanyRegistration (회사 소속 필요 → 사실상 회사관리자)
+  registerCompanyDocs: [ROLE.COMPANY_ADMIN],
+  // ProductServiceImpl.createProduct — 공급사의 회사관리자가 자기 회사 상품을 등록
+  createProduct: [ROLE.COMPANY_ADMIN],
   // ProductServiceImpl.updateProduct / deleteProduct (+ 우리 회사 상품)
-  editProduct: [ROLE.OPERATION_ADMIN, ROLE.DEV_ADMIN],
-  // AdminCartServiceImpl (거래처 배정 전체)
-  manageAssignments: [ROLE.OPERATION_ADMIN],
+  editProduct: [ROLE.COMPANY_ADMIN],
+  // AdminCartServiceImpl (거래처별 상품 배정)
+  manageAssignments: [ROLE.COMPANY_ADMIN],
   // CompanyMemberServiceImpl(가입 요청 처리·비밀번호 초기화), ConnectionServiceImpl(거래처 요청·수락)
   manageCompany: [ROLE.COMPANY_ADMIN, ROLE.OPERATION_ADMIN, ROLE.DEV_ADMIN],
   // ScheduleServiceImpl.delete (같은 회사 다른 사람 일정 삭제)

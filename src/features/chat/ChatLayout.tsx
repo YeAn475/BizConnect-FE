@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { MessageSquarePlus, Search, Users } from 'lucide-react'
@@ -77,7 +78,7 @@ export function ChatLayout() {
     }
   }, [loadRooms])
 
-  const filteredFriends = friends.filter((f) => f.name.includes(keyword) || f.companyName.includes(keyword))
+  const filteredFriends = friends.filter((f) => f.name.includes(keyword) || (f.companyName ?? '').includes(keyword))
 
   // 친구와의 1:1 대화방: 목록에 이미 있으면 바로 이동, 없으면 서버에서 찾거나 생성한다.
   // (기존에는 "방 이름 == 친구 이름"으로 찾았는데, 상대방 쪽에서는 방 이름이 자기 이름이라
@@ -145,7 +146,9 @@ export function ChatLayout() {
                           {friend.name}
                           <UserStatusBadge status={friend.userStatus} compact />
                         </span>
-                        <span className="block truncate text-xs text-slate-400">{friend.companyName}</span>
+                        <span className="block truncate text-xs text-slate-400">
+                          {companyLabel(friend.companyName)}
+                        </span>
                       </span>
                       {messagingUserNo === friend.userNo && (
                         <span className="h-3 w-3 shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />

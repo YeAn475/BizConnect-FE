@@ -12,8 +12,9 @@ export interface UserProfile {
   name: string
   roleNo: number
   roleName: string
-  companyNo: number
-  companyName: string
+  // 회사 소속이 없으면 null
+  companyNo: number | null
+  companyName: string | null
   positionName: string
   // 근무 상태 (1 근무중, 2 퇴근, 3 휴가, 4 병가, 5 퇴사)
   userStatusNo: number

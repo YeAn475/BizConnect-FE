@@ -1,4 +1,5 @@
 import { type FormEvent, useRef, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { toast } from 'sonner'
 import { userApi } from '@/api/userApi'
 import { useAuthStore } from '@/stores/useAuthStore'
@@ -8,6 +9,8 @@ import { Card } from '@/components/common/Card'
 import { Input } from '@/components/common/Input'
 import { Button } from '@/components/common/Button'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { PasswordStrengthMeter } from '@/components/common/PasswordStrengthMeter'
+import { checkPassword } from '@/lib/passwordPolicy'
 import { getErrorMessage } from '@/lib/errorMessage'
 import { formatDateTime } from '@/lib/date'
 
@@ -46,10 +49,16 @@ export function ProfilePage() {
     }
   }
 
+  const newPasswordCheck = checkPassword(newPassword, user?.email)
+
   async function handlePasswordSubmit(e: FormEvent) {
     e.preventDefault()
     if (newPassword !== confirmPassword) {
       toast.error('새 비밀번호가 일치하지 않습니다.')
+      return
+    }
+    if (!newPasswordCheck.acceptable) {
+      toast.error(newPasswordCheck.problems[0] ?? "비밀번호가 너무 쉽습니다. '중간' 이상으로 만들어주세요.")
       return
     }
     setSavingPassword(true)
@@ -109,7 +118,7 @@ export function ProfilePage() {
         <div className="flex-1 text-sm">
           <p className="text-base font-semibold text-slate-900">{user.name}</p>
           <p className="text-slate-500">
-            {user.companyName} · {user.positionName} · {user.roleName}
+            회사 소속: {companyLabel(user.companyName)} · {user.positionName} · {user.roleName}
           </p>
           <p className="text-xs text-slate-400">가입일 {formatDateTime(user.createdAt)}</p>
         </div>
@@ -149,7 +158,9 @@ export function ProfilePage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             required
+            autoComplete="new-password"
           />
+          <PasswordStrengthMeter check={newPasswordCheck} />
           <Input
             type="password"
             label="새 비밀번호 확인"
@@ -157,7 +168,12 @@ export function ProfilePage() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
-          <Button type="submit" loading={savingPassword} className="self-start">
+          <Button
+            type="submit"
+            loading={savingPassword}
+            disabled={!newPasswordCheck.acceptable || newPassword !== confirmPassword}
+            className="self-start"
+          >
             변경
           </Button>
         </form>

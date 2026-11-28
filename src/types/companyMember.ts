@@ -12,7 +12,7 @@ export interface CompanyJoinRequest {
   userName: string
   userEmail: string
   companyNo: number
-  companyName: string
+  companyName: string | null
   status: ApprovalStatus
   createdAt: string | null
 }

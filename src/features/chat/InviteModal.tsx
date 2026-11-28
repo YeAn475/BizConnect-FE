@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { toast } from 'sonner'
 import { chatroomApi } from '@/api/chatroomApi'
 import type { FriendListItem } from '@/types/friend'
@@ -80,7 +81,7 @@ export function InviteModal({ open, chatroomNo, friends, memberUserNos, onClose,
                   className="h-4 w-4 rounded border-slate-300"
                 />
                 <span className="text-sm text-slate-800">{friend.name}</span>
-                <span className="text-xs text-slate-400">{friend.companyName}</span>
+                <span className="text-xs text-slate-400">{companyLabel(friend.companyName)}</span>
               </label>
             </li>
           ))}

@@ -1,9 +1,12 @@
 /**
- * 회원가입 직후 배정되는 기본 회사 번호 (UserServiceImpl.signup → companyRepository.findById(1)).
- * 이 회사에 있으면 아직 실제 회사에 소속되지 않은 상태로 보고 가입 안내를 보여준다.
+ * 회사 소속 여부. 백엔드 user.company_no 가 NULL 이면 "회사 소속 없음"
+ * (회원가입 직후, 운영·개발관리자). 회사 가입·신규 회사 등록이 승인되면 배정된다.
  */
-export const DEFAULT_COMPANY_NO = 1
-
 export function isUnaffiliated(companyNo: number | null | undefined) {
-  return companyNo == null || companyNo === DEFAULT_COMPANY_NO
+  return companyNo == null
+}
+
+/** 화면 표시용 회사 이름 (소속이 없으면 "소속 없음") */
+export function companyLabel(companyName: string | null | undefined) {
+  return companyName || '소속 없음'
 }

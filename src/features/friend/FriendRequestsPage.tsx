@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { toast } from 'sonner'
 import { friendApi } from '@/api/friendApi'
 import type { FriendRequestListItem } from '@/types/friend'
@@ -81,17 +82,24 @@ export function FriendRequestsPage() {
       ) : (
         <ul className="flex flex-col gap-2">
           {requests.map((r) => (
-            <li key={r.requestNo} className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4">
+            <li
+              key={r.requestNo}
+              className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4"
+            >
               <div className="text-sm">
                 <p className="font-medium text-slate-800">{r.name}</p>
                 <p className="text-slate-400">
-                  {r.companyName} · {formatDateTime(r.createdAt)}
+                  {companyLabel(r.companyName)} · {formatDateTime(r.createdAt)}
                 </p>
               </div>
               {r.status === 'PENDING' ? (
                 tab === 'received' ? (
                   <div className="flex gap-2">
-                    <Button size="sm" loading={busyNo === r.requestNo} onClick={() => handleRespond(r.requestNo, 'ACCEPTED')}>
+                    <Button
+                      size="sm"
+                      loading={busyNo === r.requestNo}
+                      onClick={() => handleRespond(r.requestNo, 'ACCEPTED')}
+                    >
                       수락
                     </Button>
                     <Button

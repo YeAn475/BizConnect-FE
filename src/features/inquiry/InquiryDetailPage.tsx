@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { inquiryApi } from '@/api/inquiryApi'
@@ -88,7 +89,7 @@ export function InquiryDetailPage() {
     <div className="mx-auto max-w-2xl">
       <PageHeader
         title={inquiry.title}
-        description={`${inquiry.categoryName} · ${inquiry.companyName} ${inquiry.author} · ${formatDateTime(inquiry.createdAt)}`}
+        description={`${inquiry.categoryName} · ${companyLabel(inquiry.companyName)} ${inquiry.author} · ${formatDateTime(inquiry.createdAt)}`}
         action={<StatusBadge status={inquiry.status} />}
       />
       <Card className="mb-4">

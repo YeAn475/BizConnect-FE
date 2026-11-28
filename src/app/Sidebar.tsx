@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { NavLink } from 'react-router-dom'
-import { Boxes, X } from 'lucide-react'
+import { Boxes, Lock, X } from 'lucide-react'
+import { isUnaffiliated } from '@/lib/company'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { hasPermission } from '@/lib/permissions'
 import { useUnreadStore } from '@/stores/useUnreadStore'
@@ -12,6 +13,21 @@ function NavRow({ item }: { item: NavItem }) {
   const badgeCount = useUnreadStore((s) =>
     item.badge === 'alarm' ? s.alarmCount : item.badge === 'chat' ? s.chatCount : 0,
   )
+  const unaffiliated = useAuthStore((s) => s.user != null && isUnaffiliated(s.user.companyNo))
+  // 회사 소속이 필요한 메뉴: 소속 전에는 비활성화 (클릭 불가)
+  if (item.requiresCompany && unaffiliated) {
+    return (
+      <div
+        title="회사에 소속된 뒤 이용할 수 있어요"
+        aria-disabled="true"
+        className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2 text-[15px] font-medium text-slate-500"
+      >
+        <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={2} />
+        <span className="flex-1">{item.label}</span>
+        <Lock className="h-3.5 w-3.5 text-slate-500" />
+      </div>
+    )
+  }
   return (
     <NavLink
       to={item.to}

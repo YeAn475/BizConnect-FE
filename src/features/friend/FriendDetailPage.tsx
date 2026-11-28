@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { companyLabel } from '@/lib/company'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { friendApi } from '@/api/friendApi'
@@ -62,7 +63,7 @@ export function FriendDetailPage() {
           </div>
           <div className="text-sm">
             <p className="font-semibold text-slate-900">{friend.name}</p>
-            <p className="text-slate-400">{friend.companyName}</p>
+            <p className="text-slate-400">{companyLabel(friend.companyName)}</p>
           </div>
         </div>
         {friend.message ? (

@@ -54,7 +54,7 @@ export function ProductListPage() {
           description={
             canCreateProduct
               ? '상품을 등록한 뒤, 거래처별 상품에서 구매사에 보여줄 상품을 정하세요.'
-              : '상품 등록은 운영관리자가 할 수 있어요.'
+              : '상품 등록은 회사관리자가 할 수 있어요.'
           }
           action={
             canCreateProduct && (
