@@ -2,7 +2,7 @@ import { type FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import type { IMessage } from '@stomp/stompjs'
-import { LogOut, MoreVertical } from 'lucide-react'
+import { LogOut, MoreVertical, Send } from 'lucide-react'
 import { chatApi } from '@/api/chatApi'
 import { chatroomApi } from '@/api/chatroomApi'
 import { createStompClient, sendChatMessage } from '@/ws/stompClient'
@@ -226,9 +226,11 @@ export function ChatroomDetailPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+      <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-6 py-3.5">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-slate-900">{roomName ?? `채팅방 #${chatroomNo}`}</p>
+          <p className="truncate text-[15px] font-bold tracking-tight text-slate-900">
+            {roomName ?? `채팅방 #${chatroomNo}`}
+          </p>
           <p className="flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
             <span>{connected ? '실시간 연결됨' : '연결 중...'}</span>
             {members.length > 0 && (
@@ -265,7 +267,7 @@ export function ChatroomDetailPage() {
                     className="fixed inset-0 z-40 cursor-default"
                     onClick={() => setMenuOpen(false)}
                   />
-                  <div className="absolute right-0 top-full z-50 mt-1 w-36 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+                  <div className="absolute right-0 top-full z-50 mt-1 w-36 rounded-lg border border-slate-200 bg-white py-1 shadow-pop">
                     {!isDirect && (
                       <button
                         onClick={() => {
@@ -308,7 +310,7 @@ export function ChatroomDetailPage() {
         </div>
       </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto bg-slate-50/70 px-6 py-5">
         {loading ? (
           <Spinner />
         ) : (
@@ -325,14 +327,29 @@ export function ChatroomDetailPage() {
               const mine =
                 currentUser?.userNo != null ? m.userNo === currentUser.userNo : m.userName === currentUser?.name
               return (
-                <div key={m.messageNo} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                  <span className="text-xs text-slate-400">{m.userName}</span>
-                  <div
-                    className={`max-w-xs rounded-lg px-3 py-2 text-sm ${mine ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-800'}`}
-                  >
-                    {m.content}
+                <div key={m.messageNo} className={`flex gap-2.5 ${mine ? 'flex-row-reverse' : 'flex-row'}`}>
+                  {!mine && (
+                    <span className="mt-5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-200 to-slate-300 text-xs font-semibold text-slate-600">
+                      {m.userName?.slice(0, 1)}
+                    </span>
+                  )}
+                  <div className={`flex max-w-[70%] flex-col ${mine ? 'items-end' : 'items-start'}`}>
+                    {!mine && <span className="mb-1 text-xs font-medium text-slate-500">{m.userName}</span>}
+                    <div className={`flex items-end gap-1.5 ${mine ? 'flex-row-reverse' : 'flex-row'}`}>
+                      <div
+                        className={`whitespace-pre-wrap break-words px-3.5 py-2 text-sm leading-relaxed ${
+                          mine
+                            ? 'rounded-2xl rounded-br-md bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-brand'
+                            : 'rounded-2xl rounded-bl-md bg-white text-slate-800 shadow-xs ring-1 ring-slate-200/80'
+                        }`}
+                      >
+                        {m.content}
+                      </div>
+                      <span className="shrink-0 pb-0.5 text-[10.5px] text-slate-400">
+                        {formatDateTime(m.createdAt)}
+                      </span>
+                    </div>
                   </div>
-                  <span className="text-[10px] text-slate-300">{formatDateTime(m.createdAt)}</span>
                 </div>
               )
             })}
@@ -341,16 +358,19 @@ export function ChatroomDetailPage() {
         )}
       </div>
 
-      <form onSubmit={handleSend} className="flex gap-2 border-t border-slate-200 p-3">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="메시지를 입력하세요"
-          className="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
-        />
-        <Button type="submit" disabled={!connected}>
-          전송
-        </Button>
+      <form onSubmit={handleSend} className="border-t border-slate-200/80 bg-white p-3.5">
+        <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-1.5 pl-4 transition-shadow focus-within:border-brand-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-500/10">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="메시지를 입력하세요"
+            className="flex-1 bg-transparent py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+          />
+          <Button type="submit" size="sm" disabled={!connected} className="rounded-xl px-4">
+            <Send className="h-3.5 w-3.5" />
+            전송
+          </Button>
+        </div>
       </form>
 
       {chatroomNo && (

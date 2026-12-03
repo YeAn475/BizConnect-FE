@@ -47,12 +47,12 @@ export function AppShell() {
   }, [])
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-canvas">
       <Sidebar />
       <MobileSidebar open={mobileMenuOpen} onClose={() => setMenuOpenAt(null)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenMenu={() => setMenuOpenAt(location.pathname)} />
-        <main className="flex-1 overflow-y-auto p-4 md:p-8">
+        <main className="flex-1 px-4 py-6 md:px-10 md:py-9">
           <Outlet />
         </main>
       </div>

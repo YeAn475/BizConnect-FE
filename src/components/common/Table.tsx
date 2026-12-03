@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { EmptyState } from './EmptyState'
 
 export interface Column<T> {
   key: string
@@ -28,22 +29,16 @@ export function Table<T>({
   emptyAction,
 }: TableProps<T>) {
   if (rows.length === 0) {
-    return (
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-        <p className="text-[15px] font-medium text-slate-700">{emptyMessage}</p>
-        {emptyHint && <p className="max-w-md text-sm text-slate-500">{emptyHint}</p>}
-        {emptyAction && <div className="mt-2">{emptyAction}</div>}
-      </div>
-    )
+    return <EmptyState title={emptyMessage} description={emptyHint} action={emptyAction} />
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <table className="w-full min-w-max text-left text-sm">
         <thead>
-          <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <tr className="border-b border-slate-200/80 bg-slate-50/70 text-[12.5px] font-semibold text-slate-500">
             {columns.map((col) => (
-              <th key={col.key} className={`whitespace-nowrap px-4 py-3 ${col.className ?? ''}`}>
+              <th key={col.key} className={`whitespace-nowrap px-5 py-3 ${col.className ?? ''}`}>
                 {col.header}
               </th>
             ))}
@@ -54,10 +49,10 @@ export function Table<T>({
             <tr
               key={rowKey(row)}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={`border-b border-slate-100 last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''}`}
+              className={`border-b border-slate-100 transition-colors last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-brand-50/50' : 'hover:bg-slate-50/60'}`}
             >
               {columns.map((col) => (
-                <td key={col.key} className={`whitespace-nowrap px-4 py-3 text-slate-700 ${col.className ?? ''}`}>
+                <td key={col.key} className={`whitespace-nowrap px-5 py-3.5 text-slate-700 ${col.className ?? ''}`}>
                   {col.render(row)}
                 </td>
               ))}

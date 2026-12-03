@@ -125,7 +125,10 @@ export function SignupPage() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <h1 className="text-lg font-semibold text-slate-900">회원가입</h1>
+      <div className="mb-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">회원가입</h1>
+        <p className="mt-1.5 text-sm text-slate-500">이메일 인증 후 몇 가지 정보만 입력하면 시작할 수 있어요.</p>
+      </div>
       <Input id="name" label="이름" value={form.name} onChange={(e) => update('name', e.target.value)} required />
 
       {/* 1) 이메일 + 인증코드 */}

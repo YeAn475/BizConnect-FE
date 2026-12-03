@@ -47,18 +47,26 @@ export function MyStatusMenu() {
       <button
         onClick={() => setOpen((v) => !v)}
         disabled={saving}
-        className="flex items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+        className="mr-1 flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-[13px] font-semibold text-slate-700 shadow-xs ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 disabled:opacity-60"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className={clsx('h-2 w-2 rounded-full', userStatusDotClass(user.userStatus))} />
+        <span className="relative flex h-2 w-2">
+          {user.userStatus === '근무중' && (
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          )}
+          <span className={clsx('relative h-2 w-2 rounded-full', userStatusDotClass(user.userStatus))} />
+        </span>
         {user.userStatus ?? '상태'}
         <ChevronDown className="h-3 w-3 text-slate-400" strokeWidth={2} />
       </button>
       {open && (
         <>
           <button aria-label="닫기" className="fixed inset-0 z-40 cursor-default" onClick={() => setOpen(false)} />
-          <ul role="listbox" className="absolute right-0 z-50 mt-1 w-36 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+          <ul
+            role="listbox"
+            className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1 shadow-pop animate-pop-in"
+          >
             {options.length === 0 ? (
               <li className="px-3 py-1.5 text-xs text-slate-400">불러오는 중...</li>
             ) : (
@@ -69,7 +77,7 @@ export function MyStatusMenu() {
                     aria-selected={option.userStatusNo === user.userStatusNo}
                     onClick={() => handleSelect(option)}
                     className={clsx(
-                      'flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-slate-50',
+                      'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-slate-50',
                       option.userStatusNo === user.userStatusNo ? 'font-semibold text-slate-900' : 'text-slate-700',
                     )}
                   >

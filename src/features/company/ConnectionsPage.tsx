@@ -132,9 +132,7 @@ export function ConnectionsPage() {
         <h2 className="mb-1 text-sm font-semibold text-slate-900">보낸 요청 · 거래 중인 공급사</h2>
         <p className="mb-3 text-xs text-slate-400">우리 회사가 구매사인 거래 관계입니다.</p>
         {sent.length === 0 ? (
-          <p className="text-sm text-slate-400">
-            보낸 거래 요청이 없습니다. 회사 찾기에서 공급사에 거래를 요청하세요.
-          </p>
+          <p className="text-sm text-slate-400">보낸 거래 요청이 없습니다. 회사 찾기에서 공급사에 거래를 요청하세요.</p>
         ) : (
           <ul className="divide-y divide-slate-100">
             {sent.map((c) => (

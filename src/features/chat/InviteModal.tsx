@@ -73,7 +73,7 @@ export function InviteModal({ open, chatroomNo, friends, memberUserNos, onClose,
         <ul className="flex max-h-64 flex-col gap-1 overflow-y-auto">
           {candidates.map((friend) => (
             <li key={friend.userNo}>
-              <label className="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-slate-50">
+              <label className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-slate-50">
                 <input
                   type="checkbox"
                   checked={selected.has(friend.userNo)}

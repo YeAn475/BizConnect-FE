@@ -112,7 +112,7 @@ export function BuyerOrderCreatePage() {
                   value={quantities[p.productNo] ?? ''}
                   onChange={(e) => setQuantity(p.productNo, Number(e.target.value))}
                   placeholder="0"
-                  className="w-24 rounded-md border border-slate-300 px-2 py-1 text-right text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+                  className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-right text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
                 />
               </li>
             ))}

@@ -1,4 +1,5 @@
 import { type FormEvent, useRef, useState } from 'react'
+import { ImagePlaceholder } from '@/components/common/ImagePlaceholder'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { productApi } from '@/api/productApi'
@@ -56,11 +57,11 @@ export function ProductCreatePage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
             <p className="mb-1 text-sm font-medium text-slate-700">상품 이미지</p>
-            <div className="mb-2 flex h-40 items-center justify-center overflow-hidden rounded-md bg-slate-100">
+            <div className="mb-2 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
               {imagePreview ? (
                 <img src={imagePreview} alt="" className="h-full w-full object-cover" />
               ) : (
-                <span className="text-sm text-slate-400">이미지 없음</span>
+                <ImagePlaceholder />
               )}
             </div>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} />
@@ -70,10 +71,26 @@ export function ProductCreatePage() {
           </div>
 
           <Input label="상품명" value={form.name} onChange={(e) => update('name', e.target.value)} required />
-          <Input label="단위" value={form.unit} onChange={(e) => update('unit', e.target.value)} placeholder="EA, BOX 등" required />
+          <Input
+            label="단위"
+            value={form.unit}
+            onChange={(e) => update('unit', e.target.value)}
+            placeholder="EA, BOX 등"
+            required
+          />
           <Input label="카테고리" value={form.category} onChange={(e) => update('category', e.target.value)} required />
-          <Input label="제조사" value={form.manufacturer} onChange={(e) => update('manufacturer', e.target.value)} required />
-          <Input label="상품 상태" value={form.productStatus} onChange={(e) => update('productStatus', e.target.value)} required />
+          <Input
+            label="제조사"
+            value={form.manufacturer}
+            onChange={(e) => update('manufacturer', e.target.value)}
+            required
+          />
+          <Input
+            label="상품 상태"
+            value={form.productStatus}
+            onChange={(e) => update('productStatus', e.target.value)}
+            required
+          />
           <Input
             type="number"
             label="가격"
@@ -82,7 +99,12 @@ export function ProductCreatePage() {
             min={0}
             required
           />
-          <Textarea label="상품 설명" value={form.content} onChange={(e) => update('content', e.target.value)} required />
+          <Textarea
+            label="상품 설명"
+            value={form.content}
+            onChange={(e) => update('content', e.target.value)}
+            required
+          />
           <Button type="submit" loading={loading} className="self-start">
             등록
           </Button>

@@ -95,7 +95,7 @@ export function ScheduleCalendarPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setViewDate((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))}
-              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
               aria-label="이전 달"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2} />
@@ -105,7 +105,7 @@ export function ScheduleCalendarPage() {
             </p>
             <button
               onClick={() => setViewDate((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))}
-              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
               aria-label="다음 달"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2} />
@@ -113,17 +113,19 @@ export function ScheduleCalendarPage() {
             <Button variant="ghost" size="sm" onClick={() => setViewDate(new Date())}>
               오늘
             </Button>
-            {loading && <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />}
+            {loading && (
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
+            )}
           </div>
           <div className="flex items-center gap-2">
-            <div className="flex rounded-md border border-slate-200 p-0.5 text-xs">
+            <div className="flex rounded-xl bg-slate-100 p-1 text-xs">
               {(['ALL', 'MINE'] as const).map((value) => (
                 <button
                   key={value}
                   onClick={() => setScope(value)}
                   className={clsx(
-                    'rounded px-2.5 py-1 font-medium',
-                    scope === value ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-800',
+                    'rounded-lg px-3 py-1.5 font-semibold transition-all',
+                    scope === value ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
                   )}
                 >
                   {value === 'ALL' ? '전체' : '내 일정'}
@@ -136,9 +138,9 @@ export function ScheduleCalendarPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-7 border-b border-slate-100 text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
-          {WEEKDAYS.map((w) => (
-            <div key={w} className="py-2">
+        <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50/60 text-center text-xs font-semibold text-slate-400">
+          {WEEKDAYS.map((w, i) => (
+            <div key={w} className={clsx('py-2.5', i === 0 && 'text-rose-400', i === 6 && 'text-brand-400')}>
               {w}
             </div>
           ))}
@@ -156,15 +158,15 @@ export function ScheduleCalendarPage() {
                 key={key}
                 onClick={() => goToNewSchedule(date)}
                 className={clsx(
-                  'flex min-h-24 flex-col items-stretch gap-1 border-b border-r border-slate-100 p-1.5 text-left last:border-r-0',
-                  !inCurrentMonth && 'bg-slate-50/60',
+                  'group flex min-h-28 flex-col items-stretch gap-1 border-b border-r border-slate-100 p-2 text-left transition-colors last:border-r-0 hover:bg-brand-50/40',
+                  !inCurrentMonth && 'bg-slate-50/50',
                 )}
               >
                 <span
                   className={clsx(
-                    'inline-flex h-5 w-5 items-center justify-center rounded-full text-xs',
+                    'inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium',
                     key === todayKey
-                      ? 'bg-brand-600 font-semibold text-white'
+                      ? 'bg-gradient-to-b from-brand-500 to-brand-600 font-bold text-white shadow-brand'
                       : inCurrentMonth
                         ? 'text-slate-700'
                         : 'text-slate-300',
@@ -180,10 +182,10 @@ export function ScheduleCalendarPage() {
                       onClick={(e) => e.stopPropagation()}
                       title={`${schedule.author} · ${schedule.title}`}
                       className={clsx(
-                        'truncate rounded px-1 py-0.5 text-[11px] font-medium ring-1 ring-inset',
+                        'truncate rounded-md border-l-2 px-1.5 py-0.5 text-[11px] font-semibold transition-colors',
                         schedule.isMine
-                          ? 'bg-brand-50 text-brand-700 ring-brand-600/20'
-                          : 'bg-slate-50 text-slate-700 ring-slate-500/20',
+                          ? 'border-brand-500 bg-brand-50 text-brand-800 hover:bg-brand-100'
+                          : 'border-slate-400 bg-slate-100/80 text-slate-700 hover:bg-slate-200/70',
                       )}
                     >
                       {!schedule.isMine && <span className="text-slate-400">{schedule.author} · </span>}

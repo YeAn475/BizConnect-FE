@@ -63,9 +63,9 @@ export function FriendListPage() {
               <Link
                 key={f.userNo}
                 to={`/friends/${f.userNo}`}
-                className="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white p-4 text-center transition-shadow hover:shadow-md"
+                className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card-hover"
               >
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-slate-900 text-lg font-semibold text-white">
+                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-lg font-semibold text-white ring-4 ring-brand-50">
                   {f.imageUrl ? (
                     <img src={f.imageUrl} alt="" className="h-full w-full object-cover" />
                   ) : (

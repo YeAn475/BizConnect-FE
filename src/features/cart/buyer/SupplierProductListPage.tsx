@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ImagePlaceholder } from '@/components/common/ImagePlaceholder'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { cartBuyerApi } from '@/api/cartBuyerApi'
@@ -46,16 +47,16 @@ export function SupplierProductListPage() {
               <Link
                 key={p.productNo}
                 to={`/buyer/suppliers/${supplierCompanyNo}/${p.productNo}`}
-                className="overflow-hidden rounded-lg border border-slate-200 bg-white transition-shadow hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-card-hover"
               >
-                <div className="flex h-32 items-center justify-center bg-slate-100">
+                <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
                   {p.imageUrl ? (
                     <img src={p.imageUrl} alt={p.name} className="h-full w-full object-cover" />
                   ) : (
-                    <span className="text-xs text-slate-400">이미지 없음</span>
+                    <ImagePlaceholder />
                   )}
                 </div>
-                <p className="truncate p-3 text-sm font-medium text-slate-800">{p.name}</p>
+                <p className="truncate px-4 py-3.5 text-sm font-semibold text-slate-800">{p.name}</p>
               </Link>
             ))}
           </div>

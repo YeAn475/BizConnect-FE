@@ -101,12 +101,20 @@ export function CompanyInfoPage() {
             />
             <Input
               label="소속(그룹)명"
+              help={
+                '회사가 속한 브랜드·그룹 이름입니다.\n예) 롯데시네마, 이마트, CJ CGV\n단독 회사라면 회사명과 같게 적어주세요.'
+              }
+              placeholder="예) 롯데시네마"
               value={form.affiliationName}
               onChange={(e) => update('affiliationName', e.target.value)}
               required
             />
             <Input
-              label="지점/브랜드명"
+              label="지점명"
+              help={
+                "같은 소속 안에서 이 회사를 구분하는 지점 이름입니다.\n예) 노원점, 강남점, 본사\n지점이 따로 없으면 '본사'라고 적어주세요."
+              }
+              placeholder="예) 노원점"
               value={form.branchName}
               onChange={(e) => update('branchName', e.target.value)}
               required

@@ -43,7 +43,10 @@ export function LoginPage() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <h1 className="text-lg font-semibold text-slate-900">로그인</h1>
+      <div className="mb-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">로그인</h1>
+        <p className="mt-1.5 text-sm text-slate-500">다시 오신 것을 환영합니다. 계정 정보를 입력하세요.</p>
+      </div>
       <Input
         id="email"
         type="text"

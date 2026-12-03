@@ -103,16 +103,17 @@ export function ChatLayout() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <aside className="flex w-72 shrink-0 flex-col border-r border-slate-200">
-        <div className="border-b border-slate-100 p-3">
+    <div className="flex h-[calc(100vh-8.75rem)] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <aside className="flex w-80 shrink-0 flex-col border-r border-slate-200/80 bg-white">
+        <div className="border-b border-slate-100 p-4">
+          <p className="mb-3 text-[17px] font-bold tracking-tight text-slate-900">메시지</p>
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
               placeholder="친구 검색"
-              className="w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-8 pr-3 text-sm transition-shadow focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10"
             />
           </div>
         </div>
@@ -132,9 +133,9 @@ export function ChatLayout() {
                   <li key={friend.userNo} className="relative">
                     <button
                       onClick={() => setMenuForUserNo(friend.userNo)}
-                      className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover:bg-slate-50"
+                      className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-slate-50"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-600 text-xs font-semibold text-white">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-xs font-semibold text-white">
                         {friend.imageUrl ? (
                           <img src={friend.imageUrl} alt="" className="h-full w-full object-cover" />
                         ) : (
@@ -162,7 +163,7 @@ export function ChatLayout() {
                           className="fixed inset-0 z-40 cursor-default"
                           onClick={() => setMenuForUserNo(null)}
                         />
-                        <div className="absolute left-2 top-full z-50 mt-0.5 w-40 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+                        <div className="absolute left-2 top-full z-50 mt-0.5 w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-pop">
                           <button
                             onClick={() => handleMessageFriend(friend)}
                             className="w-full px-3 py-1.5 text-left text-sm text-slate-700 hover:bg-slate-50"
@@ -184,7 +185,7 @@ export function ChatLayout() {
               <button
                 onClick={() => setGroupModalOpen(true)}
                 aria-label="단체 채팅 만들기"
-                className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1.5 text-brand-600 transition-colors hover:bg-brand-50"
               >
                 <MessageSquarePlus className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -201,12 +202,14 @@ export function ChatLayout() {
                       to={`/chat/${room.chatroomNo}`}
                       className={({ isActive }) =>
                         clsx(
-                          'flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm',
-                          isActive ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50',
+                          'flex items-center gap-3 rounded-xl px-2 py-2 text-sm transition-colors',
+                          isActive
+                            ? 'bg-brand-50 text-brand-800 ring-1 ring-inset ring-brand-100'
+                            : 'text-slate-700 hover:bg-slate-50',
                         )
                       }
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-slate-100 to-slate-200 text-slate-500 ring-1 ring-inset ring-slate-200">
                         <Users className="h-4 w-4" strokeWidth={2} />
                       </span>
                       <span className="min-w-0 flex-1 truncate font-medium">

@@ -43,19 +43,45 @@ export function CompanyRequestPage() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <PageHeader title="신규 회사 등록 요청" description="새로운 회사를 등록하려면 아래 정보를 입력해주세요. 운영자 승인 후 반영됩니다." />
+      <PageHeader
+        title="신규 회사 등록 요청"
+        description="새로운 회사를 등록하려면 아래 정보를 입력해주세요. 운영자 승인 후 반영됩니다."
+      />
       <Card>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <Input label="회사명" value={form.companyName} onChange={(e) => update('companyName', e.target.value)} required />
+          <Input
+            label="회사명"
+            value={form.companyName}
+            onChange={(e) => update('companyName', e.target.value)}
+            required
+          />
           <Input
             label="소속(그룹)명"
+            help={
+              '회사가 속한 브랜드·그룹 이름입니다.\n예) 롯데시네마, 이마트, CJ CGV\n단독 회사라면 회사명과 같게 적어주세요.'
+            }
+            placeholder="예) 롯데시네마"
             value={form.affiliationName}
             onChange={(e) => update('affiliationName', e.target.value)}
             required
           />
-          <Input label="지점/브랜드명" value={form.branchName} onChange={(e) => update('branchName', e.target.value)} required />
+          <Input
+            label="지점명"
+            help={
+              "같은 소속 안에서 이 회사를 구분하는 지점 이름입니다.\n예) 노원점, 강남점, 본사\n지점이 따로 없으면 '본사'라고 적어주세요."
+            }
+            placeholder="예) 노원점"
+            value={form.branchName}
+            onChange={(e) => update('branchName', e.target.value)}
+            required
+          />
           <Input label="주소" value={form.address} onChange={(e) => update('address', e.target.value)} required />
-          <Input label="전화번호" value={form.phoneNumber} onChange={(e) => update('phoneNumber', e.target.value)} required />
+          <Input
+            label="전화번호"
+            value={form.phoneNumber}
+            onChange={(e) => update('phoneNumber', e.target.value)}
+            required
+          />
           <Textarea
             label="요청 사유"
             value={form.content}

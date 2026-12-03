@@ -127,7 +127,7 @@ export function CompanyMembersCard() {
         <p className="mb-3 text-sm text-slate-600">
           {tempPassword?.name}님에게 아래 임시 비밀번호를 전달하세요. 이 창을 닫으면 다시 확인할 수 없습니다.
         </p>
-        <p className="select-all rounded-md bg-slate-100 px-3 py-2 text-center font-mono text-lg tracking-wider text-slate-900">
+        <p className="select-all rounded-lg bg-slate-100 px-3 py-2 text-center font-mono text-lg tracking-wider text-slate-900">
           {tempPassword?.password}
         </p>
       </Modal>

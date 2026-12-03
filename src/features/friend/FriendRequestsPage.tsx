@@ -60,14 +60,14 @@ export function FriendRequestsPage() {
   return (
     <div className="mx-auto max-w-xl">
       <PageHeader title="친구 요청" />
-      <div className="mb-4 flex gap-1 rounded-md border border-slate-200 bg-slate-100 p-0.5 text-sm">
+      <div className="mb-4 flex gap-1 rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-sm">
         {(['received', 'sent'] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={clsx(
               'flex-1 rounded px-3 py-1.5 font-medium transition-colors',
-              tab === t ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+              tab === t ? 'bg-white text-slate-900 shadow-card' : 'text-slate-500 hover:text-slate-700',
             )}
           >
             {t === 'received' ? '받은 요청' : '보낸 요청'}

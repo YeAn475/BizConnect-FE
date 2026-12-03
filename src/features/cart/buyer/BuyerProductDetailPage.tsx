@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ImagePlaceholder } from '@/components/common/ImagePlaceholder'
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { cartBuyerApi } from '@/api/cartBuyerApi'
@@ -34,11 +35,11 @@ export function BuyerProductDetailPage() {
     <div className="mx-auto max-w-2xl">
       <PageHeader title={product.name} />
       <Card>
-        <div className="mb-4 flex h-56 items-center justify-center overflow-hidden rounded-md bg-slate-100">
+        <div className="mb-4 flex h-56 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
           {product.imageUrl ? (
             <img src={product.imageUrl} alt={product.name} className="h-full w-full object-cover" />
           ) : (
-            <span className="text-sm text-slate-400">이미지 없음</span>
+            <ImagePlaceholder />
           )}
         </div>
         <dl className="grid grid-cols-2 gap-y-2 text-sm">

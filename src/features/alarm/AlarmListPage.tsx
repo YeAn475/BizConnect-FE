@@ -8,7 +8,18 @@ import { companyMemberApi } from '@/api/companyMemberApi'
 import { useUnreadStore } from '@/stores/useUnreadStore'
 import { formatDateTime } from '@/lib/date'
 import clsx from 'clsx'
-import type { AlarmListItem } from '@/types/alarm'
+import type { LucideIcon } from 'lucide-react'
+import {
+  Bell,
+  Building2,
+  ClipboardList,
+  Handshake,
+  HelpCircle,
+  MessageCircleReply,
+  UserPlus,
+  Users,
+} from 'lucide-react'
+import type { AlarmListItem, AlarmType } from '@/types/alarm'
 import { usePagination } from '@/hooks/usePagination'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Card } from '@/components/common/Card'
@@ -32,6 +43,22 @@ function isPendingJoinRequest(alarm: AlarmListItem) {
 
 function isPendingFriendRequest(alarm: AlarmListItem) {
   return alarm.alarmType === 'FRIEND_REQUEST' && alarm.referenceNo != null && !alarm.isRead
+}
+
+// 알림 종류별 아이콘·색
+const ALARM_VISUAL: Record<AlarmType, { icon: LucideIcon; label: string; tone: string }> = {
+  COMPANY_REGISTER_REQUEST: {
+    icon: Building2,
+    label: '회사 등록',
+    tone: 'bg-violet-50 text-violet-600 ring-violet-100',
+  },
+  COMPANY_CONNECT_REQUEST: { icon: Handshake, label: '거래 요청', tone: 'bg-amber-50 text-amber-600 ring-amber-100' },
+  COMPANY_JOIN_REQUEST: { icon: Users, label: '가입 요청', tone: 'bg-sky-50 text-sky-600 ring-sky-100' },
+  FRIEND_REQUEST: { icon: UserPlus, label: '친구 요청', tone: 'bg-brand-50 text-brand-600 ring-brand-100' },
+  ORDER_REQUEST: { icon: ClipboardList, label: '주문', tone: 'bg-emerald-50 text-emerald-600 ring-emerald-100' },
+  INQUIRY_CREATED: { icon: HelpCircle, label: '문의', tone: 'bg-rose-50 text-rose-600 ring-rose-100' },
+  INQUIRY_ANSWERED: { icon: MessageCircleReply, label: '문의 답변', tone: 'bg-teal-50 text-teal-600 ring-teal-100' },
+  GENERAL: { icon: Bell, label: '알림', tone: 'bg-slate-100 text-slate-500 ring-slate-200' },
 }
 
 export function AlarmListPage() {
@@ -155,7 +182,10 @@ export function AlarmListPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title="알림" description="요청 알림은 여기서 바로 수락·승인할 수 있어요. 처리하면 자동으로 읽음 처리됩니다." />
+      <PageHeader
+        title="알림"
+        description="요청 알림은 여기서 바로 수락·승인할 수 있어요. 처리하면 자동으로 읽음 처리됩니다."
+      />
       {loading ? (
         <Spinner />
       ) : alarms.length === 0 ? (
@@ -166,17 +196,49 @@ export function AlarmListPage() {
             {alarms.map((alarm) => (
               <Card
                 key={alarm.alarmNo}
-                className={clsx('flex items-start justify-between gap-4', alarm.isRead && 'opacity-60')}
+                className={clsx(
+                  'relative flex items-start justify-between gap-4 overflow-hidden p-5 transition-shadow hover:shadow-card-hover',
+                  alarm.isRead ? 'bg-white/70' : 'border-brand-200/70',
+                )}
               >
-                <div>
-                  <p className="flex items-center gap-2 font-medium text-slate-900">
-                    {!alarm.isRead && (
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" aria-label="안 읽음" />
+                {!alarm.isRead && (
+                  <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-400 to-brand-600" />
+                )}
+                <div className="flex min-w-0 gap-4">
+                  {(() => {
+                    const v = ALARM_VISUAL[alarm.alarmType] ?? ALARM_VISUAL.GENERAL
+                    const Icon = v.icon
+                    return (
+                      <span
+                        className={clsx(
+                          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset',
+                          v.tone,
+                          alarm.isRead && 'opacity-60',
+                        )}
+                      >
+                        <Icon className="h-5 w-5" strokeWidth={2} />
+                      </span>
+                    )
+                  })()}
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11.5px] font-semibold text-slate-400">
+                        {(ALARM_VISUAL[alarm.alarmType] ?? ALARM_VISUAL.GENERAL).label}
+                      </span>
+                      {!alarm.isRead && (
+                        <span className="rounded-full bg-red-50 px-1.5 py-px text-[10.5px] font-bold text-red-600 ring-1 ring-inset ring-red-100">
+                          NEW
+                        </span>
+                      )}
+                    </p>
+                    <p className={clsx('mt-0.5 font-semibold', alarm.isRead ? 'text-slate-500' : 'text-slate-900')}>
+                      {alarm.title}
+                    </p>
+                    <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-slate-500">{alarm.content}</p>
+                    {alarm.createdAt && (
+                      <p className="mt-2 text-xs text-slate-400">{formatDateTime(alarm.createdAt)}</p>
                     )}
-                    {alarm.title}
-                  </p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-slate-500">{alarm.content}</p>
-                  {alarm.createdAt && <p className="mt-1 text-xs text-slate-400">{formatDateTime(alarm.createdAt)}</p>}
+                  </div>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-2">
                   {(alarm.alarmType === 'INQUIRY_CREATED' || alarm.alarmType === 'INQUIRY_ANSWERED') &&

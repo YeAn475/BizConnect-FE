@@ -56,9 +56,7 @@ export function ScheduleFormPage() {
     setSaving(true)
     try {
       const input = { title, content, startedAt, endedAt }
-      const saved = isEdit
-        ? await scheduleApi.update(Number(scheduleNo), input)
-        : await scheduleApi.create(input)
+      const saved = isEdit ? await scheduleApi.update(Number(scheduleNo), input) : await scheduleApi.create(input)
       toast.success(isEdit ? '일정이 수정되었습니다.' : '일정이 등록되었습니다.')
       navigate(`/schedules/${saved.scheduleNo}`)
     } catch (error) {
@@ -84,14 +82,15 @@ export function ScheduleFormPage() {
               onChange={(e) => setStartedAt(e.target.value)}
               required
             />
-            <Input type="datetime-local" label="종료" value={endedAt} onChange={(e) => setEndedAt(e.target.value)} required />
+            <Input
+              type="datetime-local"
+              label="종료"
+              value={endedAt}
+              onChange={(e) => setEndedAt(e.target.value)}
+              required
+            />
           </div>
-          <Textarea
-            label="내용"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder="선택 입력"
-          />
+          <Textarea label="내용" value={content} onChange={(e) => setContent(e.target.value)} placeholder="선택 입력" />
           <Button type="submit" loading={saving} className="self-start">
             {isEdit ? '수정 완료' : '등록'}
           </Button>
