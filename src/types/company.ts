@@ -40,3 +40,21 @@ export interface AccountRegisterResponse {
   companyname: string
   number: string
 }
+
+export interface CompanyNumberItem {
+  id: number
+  number: string
+  createdAt: string | null
+}
+
+/** GET /company/me — 우리 회사 상세 */
+export interface CompanyDetail {
+  companyNo: number
+  companyName: string
+  affiliationName: string | null
+  branchName: string | null
+  address: string
+  phoneNumber: string
+  accounts: CompanyNumberItem[]
+  registrations: CompanyNumberItem[]
+}
