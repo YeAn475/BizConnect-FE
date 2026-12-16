@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.claude
+.vscode
+.idea
+*.log
+Dockerfile
+.dockerignore
